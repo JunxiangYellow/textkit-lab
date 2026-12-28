@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "textkit"
+version = "0.0.1"
+description = "命令行文本工具箱（双会话并行 GitHub Flow 练习项目）"
+readme = "README.md"
+requires-python = ">=3.13"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "JunxiangYellow" }]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+]
+dependencies = []
+
+[project.scripts]
+textkit = "textkit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/JunxiangYellow/textkit-lab"
+Issues = "https://github.com/JunxiangYellow/textkit-lab/issues"
+Releases = "https://github.com/JunxiangYellow/textkit-lab/releases"
+
+[tool.setuptools]
+packages = ["textkit"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.coverage.run]
+source = ["textkit"]
+omit = ["textkit/__main__.py"]
+
+[tool.coverage.report]
+show_missing = true
+exclude_also = ["if __name__ == .__main__.:"]
