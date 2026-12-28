@@ -12,7 +12,7 @@
 ## 功能说明
 
 <!-- 占位行：完成对应 Issue 后，把下面这一行替换为你的功能说明（保留本注释） -->
-（待补充）
+- `textkit convert TEXT --to TARGET`：命名风格转换。`split_words` 按分隔符与大小写边界（含连续大写缩写、数字）把任意风格文本拆成小写单词；`to_snake`、`to_camel`、`to_pascal`、`to_kebab`、`to_constant` 分别输出 `snake_case`、`camelCase`、`PascalCase`、`kebab-case`、`CONSTANT_CASE`，`convert_all` 一次返回五种风格；空串或纯分隔符返回空串。
 
 ## 开发与测试
 
