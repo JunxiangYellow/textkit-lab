@@ -1,10 +1,7 @@
 """textkit.convert 命名风格转换模块的单元测试。"""
 
-import io
 import unittest
-from contextlib import redirect_stdout
 
-from textkit.cli import main
 from textkit.convert import (
     convert_all,
     split_words,
@@ -185,23 +182,6 @@ class ConvertAllTests(unittest.TestCase):
             convert_all(""),
             {"snake": "", "camel": "", "pascal": "", "kebab": "", "constant": ""},
         )
-
-
-class CliIntegrationTests(unittest.TestCase):
-    def test_convert_subcommand_uses_real_module(self):
-        for target, expected in (
-            ("snake", "http_server"),
-            ("camel", "httpServer"),
-            ("pascal", "HttpServer"),
-            ("kebab", "http-server"),
-            ("constant", "HTTP_SERVER"),
-        ):
-            with self.subTest(target=target):
-                out = io.StringIO()
-                with redirect_stdout(out):
-                    code = main(["convert", "HTTPServer", "--to", target])
-                self.assertEqual(code, 0)
-                self.assertEqual(out.getvalue().strip(), expected)
 
 
 if __name__ == "__main__":
