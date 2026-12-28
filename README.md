@@ -33,6 +33,8 @@ coverage run -m unittest discover -s tests
 coverage report -m --fail-under=95
 ```
 
+详细用法见 [docs/usage.md](docs/usage.md)。
+
 ## 协作流程
 
 分支、提交、PR、评审与同步约定见 [CONTRIBUTING.md](CONTRIBUTING.md)。
